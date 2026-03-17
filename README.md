@@ -1,5 +1,5 @@
-# XOJ-ProDeploy
-🚀 XOJ Pro
+# GIITOJ-Deploy
+🚀 GIITOJ
 是一款基于 QDUOJ 二次开发的开源在线评测系统（Online Judge）。本项目旨在通过 UI 深度定制、功能精简与性能优化，为算法爱好者提供一个更加纯粹、流畅的刷题平台。
 
 ✨ 核心特性
