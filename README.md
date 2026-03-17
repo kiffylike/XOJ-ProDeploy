@@ -16,7 +16,7 @@ Docker 一键部署：基于容器化技术，只需一行命令即可在任何�
 
 Bash
 # 1. 克隆部署仓库
-git clone https://github.com/kiffylike/XOJ-ProDeploy.git && cd XOJ-ProDeploy
+git clone https://github.com/kiffylike/GIITOJ-Deploy.git && cd GIITOJ-Deploy
 
 # 2. 启动服务
 docker compose -f docker-compose.xoj-pro.yml up -d
