@@ -19,7 +19,7 @@ Bash
 git clone https://github.com/kiffylike/GIITOJ-Deploy.git && cd GIITOJ-Deploy
 
 # 2. 启动服务
-docker compose -f docker-compose.xoj-pro.yml up -d
+docker compose -f docker-compose.yml up -d
 启动完成后，访问 http://localhost 即可看到您的 XOJ Pro 实例。
 
 🏗️ 技术栈
