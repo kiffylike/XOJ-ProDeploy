@@ -1,0 +1,67 @@
+services:
+
+  oj-redis:
+    image: redis:7-alpine
+    restart: always
+    volumes:
+      - ./data/redis:/data
+    command: redis-server --appendonly yes
+
+  oj-postgres:
+    image: postgres:16-alpine
+    restart: always
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=onlinejudge
+      - POSTGRES_USER=onlinejudge
+      - POSTGRES_PASSWORD=onlinejudge
+
+  oj-judge:
+    image: crpi-bf3kcemfp45x9kin.cn-guangzhou.personal.cr.aliyuncs.com/kiffy-oj/judge:v2.0
+    restart: always
+    read_only: true
+    cap_drop:
+      - SETPCAP
+      - MKNOD
+      - NET_BIND_SERVICE
+      - SYS_CHROOT
+      - SETFCAP
+      - FSETID
+    tmpfs:
+      - /tmp
+    volumes:
+      - ./data/backend/test_case:/test_case:ro
+      - ./data/judge_server/log:/log
+      - ./data/judge_server/run:/judger
+    environment:
+      - SERVICE_URL=http://oj-judge:8080
+      - BACKEND_URL=http://oj-backend:8000/api/judge_server_heartbeat/
+      - TOKEN=CHANGE_THIS
+
+  oj-backend:
+    image: crpi-bf3kcemfp45x9kin.cn-guangzhou.personal.cr.aliyuncs.com/kiffy-oj/backend:v2.0
+    restart: always
+    depends_on:
+      - oj-redis
+      - oj-postgres
+      - oj-judge
+    volumes:
+      - ./data/backend:/data
+    environment:
+      - POSTGRES_DB=onlinejudge
+      - POSTGRES_USER=onlinejudge
+      - POSTGRES_PASSWORD=onlinejudge
+      - JUDGE_SERVER_TOKEN=CHANGE_THIS
+
+  oj-frontend:
+    image: crpi-bf3kcemfp45x9kin.cn-guangzhou.personal.cr.aliyuncs.com/kiffy-oj/frontend:v2.0
+    restart: always
+    depends_on:
+      - oj-backend
+    volumes:
+      - ./data/backend:/app/data:ro
+      - ./data/frontend/log:/var/log/nginx   # 前端 Nginx 日志持久化，供 Filebeat 采集
+    ports:
+      - "0.0.0.0:80:80"
+      - "0.0.0.0:443:443"
